@@ -1,4 +1,4 @@
-# BizID — V1 Product Page
+# BizCard — V1 Product Page
 
 _A portable personal identity and link hub with one useful next action._
 
@@ -22,15 +22,15 @@ This is not a new social network in V1. It is a portable identity layer that bri
 
 ## 3. Direct competitive reality
 
-BizID must not compete with Linktree on link aggregation alone. Linktree already provides one page for social profiles, websites, products, bookings, contact forms, analytics and digital business cards. It also supports Wallet cards and contact exchange. The V1 distinction must therefore be explicit:
+BizCard must not compete with Linktree on link aggregation alone. Linktree already provides one page for social profiles, websites, products, bookings, contact forms, analytics and digital business cards. It also supports Wallet cards and contact exchange. The V1 distinction must therefore be explicit:
 
 - Linktree is primarily a growth and creator link hub.
-- BizID is primarily a portable identity record that happens to include a Linktree-like hub.
-- BizID treats the person, identity context, contact card and machine-readable profile as first-class data.
-- BizID should be useful for professional, independent-business, creator and personal introductions, not only audience monetisation.
-- BizID should keep the recipient flow account-free and make the page usable as a QR card, vCard source, social-bio link and bot-readable profile.
+- BizCard is primarily a business card that happens to include a Linktree-like hub.
+- BizCard treats the person, card presentation, contact exchange and machine-readable profile as first-class data.
+- BizCard should be useful for professional, independent-business, creator and personal introductions, not only audience monetisation.
+- BizCard should keep the recipient flow account-free and make the page usable as a QR card, vCard source, social-bio link and bot-readable profile.
 
-If testing shows that people only want a generic link page, BizID should not build a separate product category. The differentiation depends on identity, contact exchange, portability and context.
+If testing shows that people only want a generic link page, BizCard should not build a separate product category. The differentiation depends on card presentation, contact exchange, portability and context.
 
 ## 4. V1 audience presets
 
@@ -119,7 +119,7 @@ They should not be merged blindly.
 - A recipient can save the contact without registering.
 - The owner can share the card through a link or QR code.
 - The card provides a useful action beyond simply viewing a profile.
-- A person can place the BizID URL in an Instagram, TikTok or LinkedIn profile and use it as their single link hub.
+- A person can place the BizCard URL in an Instagram, TikTok or LinkedIn profile and use it as their single link hub.
 - At least two non-corporate use cases work without changing the core product.
 
 ## 11. Known risks to test

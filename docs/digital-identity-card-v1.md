@@ -1,145 +1,91 @@
 # BizCard — V1 Product Page
 
-_A portable personal identity and link hub with one useful next action._
+_A business card that reveals the right information when someone asks for it._
 
-## 1. V1 decision
+## V1 decision
 
-V1 is a universal personal identity and link hub. Anyone can create a page quickly, list their social profiles and important destinations, share it through a link or QR code, and let another person understand who they are, save their contact details and take one useful next action without creating an account.
+BizCard is a card-first personal identity surface. The recipient sees a recognisable business card, not a generic profile page or a permanent list of links. The card contains an embedded BizCard Assistant: a calm, shapeless interaction object that answers questions and offers a few visual question cards to help the recipient choose quickly.
 
-This is not a new social network in V1. It is a portable identity layer that brings LinkedIn, Instagram, TikTok, Facebook, a website, a portfolio, a booking page and direct contact methods into one owned page.
+The assistant can reveal contact methods, professional work, social destinations and a short explanation of who the person is. The underlying destinations remain structured and machine-readable, but the human presentation is conversational and selective.
 
-## 2. Product promise
+## Product promise
 
-**One identity. Every link. One obvious next step.**
+**One card. Ask for what you need. Take the next step.**
 
 | Question | V1 answer |
 |---|---|
 | Who is it for? | Professionals, independent workers, creators and anyone who wants to be remembered or contacted after meeting someone. |
-| What problem does it solve? | It turns an in-person introduction into a clear, low-friction digital next step. |
-| Why not use LinkedIn or Instagram? | The card is neutral, intentional and can combine several identities without forcing the recipient into one network. |
-| What does the recipient need? | A phone browser. No app, account or membership is required. |
-| What makes it useful? | A clear identity, all important links in one place, contact saving and one purpose-specific action such as portfolio, booking, email, call or follow. |
+| What does the recipient see? | A business card with one embedded assistant entry point. |
+| How are links shared? | The assistant reveals only the relevant destination after a question or visual selection. |
+| Does the recipient need an account? | No. The public card works in a phone browser. |
+| Can people ask anything? | Yes, with lightweight free-form text; question cards guide the most common requests. |
 
-## 3. Direct competitive reality
+## The core interaction
 
-BizCard must not compete with Linktree on link aggregation alone. Linktree already provides one page for social profiles, websites, products, bookings, contact forms, analytics and digital business cards. It also supports Wallet cards and contact exchange. The V1 distinction must therefore be explicit:
+1. The resting card shows identity, role and location.
+2. A small organic BizCard Assistant object says `Ask BizCard`.
+3. Tapping it expands the object inside the card and reveals four question cards:
+   - Contact Jean
+   - What does he do?
+   - See his work
+   - Find him online
+4. Selecting a question transforms the same object into a concise answer with relevant actions.
+5. The recipient can return to the question cards or ask a free-form question.
 
-- Linktree is primarily a growth and creator link hub.
-- BizCard is primarily a business card that happens to include a Linktree-like hub.
-- BizCard treats the person, card presentation, contact exchange and machine-readable profile as first-class data.
-- BizCard should be useful for professional, independent-business, creator and personal introductions, not only audience monetisation.
-- BizCard should keep the recipient flow account-free and make the page usable as a QR card, vCard source, social-bio link and bot-readable profile.
+There is no permanent public link hub, action dock, separate assistant sheet or duplicated list of social buttons.
 
-If testing shows that people only want a generic link page, BizCard should not build a separate product category. The differentiation depends on card presentation, contact exchange, portability and context.
+## Screen and state inventory
 
-## 4. V1 audience presets
-
-The underlying card remains the same. Presets change the suggested fields, wording and primary action so the product works for people who do not identify as corporate professionals.
-
-| Preset | Suggested content | Primary action |
-|---|---|---|
-| Professional | Name, role, company, location, photo, email, phone and LinkedIn | Save contact or connect |
-| Independent business | Name, service, area, phone, website, booking and reviews | Book, request quote or call |
-| Creator / personal | Name, short identity, portfolio, social links and contact method | View work, follow or contact |
-
-## 5. Required user paths
-
-### 5.1 Card owner
-
-1. Welcome and choose a purpose.
-2. Enter identity and contact information.
-3. Add social profiles and important pages.
-4. Choose one primary action.
-5. Select a template and preview the card.
-6. Publish the card and receive a public URL.
-7. Show the QR code or share the link.
-
-### 5.2 Recipient
-
-1. Scan the QR code or open the link.
-2. See who the person is and why they are relevant.
-3. Save the contact or use the primary action.
-4. Optionally open secondary links.
-
-## 6. Screen and state inventory
-
-| Screen | Empty | Loading | Error | Success |
+| State in the recipient path | Empty | Loading | Error | Success |
 |---|---|---|---|---|
-| Welcome | No card exists | Not required | Not required | Purpose selected |
-| Create card | Blank fields and guidance | Draft saving | Invalid or missing field | Details accepted |
-| Link hub | No links added | Links saving or reordering | Invalid or duplicate link | Socials and pages listed |
-| Card preview | Default template | Preview rendering | Unsupported image or link | Preview ready |
-| Publish | Unpublished card | Publishing card | URL unavailable | Public URL created |
-| Share | No share method selected | QR generating | QR generation failed | QR and link ready |
-| Recipient card | Unavailable card message | Card loading | Private, missing or expired card | Card displayed |
-| Save / action | No action selected | Contact file generating | Save or destination failed | Contact saved or destination opened |
+| Resting BizCard | Missing optional avatar uses initials | Card data loading | Card unavailable or private | Card displayed |
+| Assistant activated | No suggested questions available | Assistant is resolving card context | Assistant cannot resolve the request | Question cards appear |
+| Question selected | No matching destination | Answer/actions resolving | Destination is unavailable | Relevant answer and actions appear |
+| Free-form question | Blank input guidance | Answer resolving | Question not understood; show suggested cards | Answer shown with useful actions |
+| Contact action | Missing email/phone | vCard generating | Save or destination failed | Contact saved or destination opened |
+| Share | No share method selected | QR generating | QR generation failed | QR and public URL ready |
 
-These states are required before visual implementation.
+The current prototype covers the resting, activated, question-selected and basic action states. Empty, loading and error states are intentionally represented in the contract but are not yet fully designed.
 
-## 7. V1 card data model
+## Owner setup
 
-| Field | Required? | Purpose |
-|---|---|---|
-| Display name | Yes | Primary identity |
-| Photo or avatar | Optional | Recognition and personality |
-| Short description | Yes | Explains who the person is or what they do |
-| Location | Optional | Adds context for local work and networking |
-| Contact method | At least one | Phone, email or contact download |
-| Social profiles and pages | At least one recommended | LinkedIn, Instagram, TikTok, Facebook, website, portfolio, booking or other destination |
-| Primary action | Yes | The one action the recipient should take next |
-| Visual theme | Yes | Template, color and typography choice |
-| Visibility | Yes | Public, unlisted or disabled |
+The owner may configure:
 
-## 8. Product boundaries
+- display name, avatar, role or short identity;
+- location and short description;
+- email and phone;
+- social profiles and important pages;
+- public visibility and share URL.
 
-### Included in V1
+The owner can manage destinations as structured data. Recipients do not see those destinations as a raw list by default.
 
-Guided creation, three presets, polished templates, public card URL, QR sharing, mobile presentation, a Linktree-like list of social profiles and pages, contact saving and one primary action.
+## Competitive position
 
-### Excluded from V1
+LinkedIn and social networks are useful when both people want to join or continue inside the same network. Linktree is useful as a visible link aggregation page. BizCard’s V1 distinction is the card-first encounter: it is neutral across networks, useful without an account and selective about what it reveals. The assistant makes the card feel like a practical exchange object rather than another profile page.
 
-Social feed, public directory, messaging, contact CRM, job-change notifications, company administration, mutual connection requests, required recipient accounts, complex free-form design and a standalone social graph.
+## V1 boundaries
 
-## 9. Architecture direction
+### Included
 
-The product should be built around a structured identity record, not a single visual card. The same record can later render as a web card, QR code, Wallet pass, vCard, NFC destination, email signature, social bio link or printed card. V1 only needs the public web card, QR code and contact download.
+Card-first public presentation, embedded assistant, four visual question cards, free-form text fallback, relevant action buttons, structured destinations, contact saving, public URL and QR sharing.
 
-The three existing repositories should be used as source material:
+### Excluded
 
-- `business-card-studio` for the implementation foundation
-- `business-card-studio2` for product and wallet concepts
-- `digital-business-card-ui` for visual direction
+Live AI-generated identity claims, verified identity credentials, messaging, contact CRM, public discovery, social feed, team administration, voice input, NFC and Wallet passes.
 
-They should not be merged blindly.
+## Data direction
 
-## 10. V1 success criteria
+The card should be backed by a structured identity record so it can later render as a web card, QR destination, vCard, Wallet pass, NFC destination, email signature or bot-readable profile. V1 only needs the public web card, QR sharing and contact download.
 
-- A creator can publish a card in under two minutes.
+## V1 success criteria
+
 - A recipient understands the card without instructions.
+- A recipient can find the relevant information without browsing a long list.
 - A recipient can save the contact without registering.
-- The owner can share the card through a link or QR code.
-- The card provides a useful action beyond simply viewing a profile.
-- A person can place the BizCard URL in an Instagram, TikTok or LinkedIn profile and use it as their single link hub.
-- At least two non-corporate use cases work without changing the core product.
+- A recipient can reach a social profile or page through one relevant action.
+- The owner can place the BizCard URL in an Instagram, TikTok or LinkedIn profile.
+- The experience works for professional, independent-business and creator/personal use cases.
 
-## 11. Known risks to test
+## Later opportunities
 
-| Risk | What would disprove the idea? |
-|---|---|
-| Social substitution | People consistently prefer exchanging LinkedIn, Instagram or phone details. |
-| Recipient friction | People do not scan unfamiliar cards or do not trust the destination. |
-| Low frequency | Owners create a card once but never share it again. |
-| Weak value | Recipients do not save contacts or use the primary action. |
-| Cold start | The product only works when both people already use it. |
-| Over-design | Customization takes longer than sharing a social handle. |
-| Linktree substitution | People see no reason to choose BizID over Linktree's existing link hub and digital card. |
-
-## 12. Later opportunities
-
-After V1 proves that the card is useful, the product may add living-card updates, multiple context-specific cards, contact history, Wallet and NFC support, team cards, directory discovery and job-change notifications. These are deliberately deferred.
-
-## 13. Immediate next work
-
-1. Design the owner and recipient screens using the required state inventory.
-2. Choose the exact V1 fields, preset copy and primary-action options.
-3. Build the smallest end-to-end prototype: create, publish, open, save contact and take action.
+Voice questions, richer answer generation, multiple context-specific cards, living-card updates, Wallet and NFC support, contact history, team cards and bot-facing APIs are deferred until the card-first interaction proves useful.

@@ -77,7 +77,7 @@ function BizCard({ card, compact = false, onStatus = () => {} }) {
     if (label === 'Email') window.location.href = `mailto:${card.email}`;
     else if (label === 'Call') window.location.href = `tel:${card.phone}`;
     else if (label === 'Save contact') saveVCard(card);
-    else { const link = card.links.find((item) => item.label.toLowerCase() === label.toLowerCase()); if (link) window.open(link.url, '_blank', 'noopener,noreferrer'); else onStatus(`${label} is not connected yet`); }
+    else { const link = card.links.find((item) => item.label.toLowerCase() === label.toLowerCase()); const destination = label === card.primaryLabel ? card.primaryUrl : link?.url; if (destination) window.open(destination, '_blank', 'noopener,noreferrer'); else onStatus(`${label} is not connected yet`); }
   };
   const closeAssistant = () => { setAssistantState('resting'); setAnswer(null); setQuery(''); };
 

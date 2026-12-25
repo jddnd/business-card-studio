@@ -82,10 +82,9 @@ function BizCard({ card, compact = false, onStatus = () => {} }) {
   const closeAssistant = () => { setAssistantState('resting'); setAnswer(null); setQuery(''); };
 
   return <article className={`biz-card ${compact ? 'compact' : ''} ${assistantState !== 'resting' ? 'assistant-open' : ''}`}>
-    <div className="card-topline"><span>BizCard</span><span>{card.location}</span></div><div className="avatar">{card.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</div>
-    <div className="card-copy"><p className="card-role">{card.role}</p><h2>{card.name}</h2><p>{card.location}</p></div><div className="card-footer"><span>Digital business card</span><span>↗</span></div>
+    <div className="card-topline"><span>{card.location}</span></div>
+    <div className="card-copy"><p className="card-role">{card.role}</p><h2>{card.name}</h2><p>{card.location}</p></div>
     {!compact && <div className={`assistant-core ${assistantState}`}>
-      <div className="assistant-orbit orbit-one" /><div className="assistant-orbit orbit-two" />
       <div className="assistant-heading"><span className="assistant-spark">✦</span><div>{assistantState === 'resting' ? <strong>Ask BizCard</strong> : <><strong>What do you need?</strong><span>{answer?.label || 'Choose a question'}</span></>}</div>{assistantState !== 'resting' && <button className="assistant-close" onClick={closeAssistant} aria-label="Close assistant">×</button>}</div>
       {assistantState === 'resting' && <button className="assistant-trigger" onClick={() => setAssistantState('questions')} aria-label="Ask BizCard"><span className="trigger-arrow">↗</span></button>}
       {assistantState === 'questions' && <div className="question-grid" aria-label="Suggested questions">{QUESTION_CARDS.map((question) => <button className="question-card" key={question.id} onClick={() => chooseQuestion(question)}><span className="question-icon">{question.icon}</span><span>{question.label}</span><span className="question-arrow">↗</span></button>)}</div>}

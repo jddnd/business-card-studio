@@ -1,6 +1,6 @@
 # BizCard — V1 Product Page
 
-_A business card that reveals the right information when someone asks for it._
+_A normal-sized digital business card with direct actions and information revealed on demand._
 
 ## V1 decision
 
@@ -22,17 +22,14 @@ The assistant can reveal contact methods, professional work, social destinations
 
 ## The core interaction
 
-1. The resting card shows identity, role and location.
-2. A small organic BizCard Assistant object says `Ask BizCard`.
-3. Tapping it expands the object inside the card and reveals four question cards:
-   - Contact Jean
-   - What does he do?
-   - See his work
-   - Find him online
-4. Selecting a question transforms the same object into a concise answer with relevant actions.
-5. The recipient can return to the question cards or ask a free-form question.
+1. The card stays at a normal business-card proportion.
+2. **Call**, **Email** and **Share** are visible at the top and trigger familiar device actions.
+3. Social profiles appear as recognisable icons that open directly when tapped.
+4. **Contact** opens contact methods and vCard saving.
+5. **Work history** opens a compact timeline of roles, companies or projects.
+6. **Ask** opens the assistant for questions that are not already represented by a direct action.
 
-There is no permanent public link hub, action dock, separate assistant sheet or duplicated list of social buttons.
+Direct actions remain visible. Deeper information opens as a compact overlay inside the card without resizing or turning the card into a large page. The assistant is an optional layer, not the primary structure of the card.
 
 ## Screen and state inventory
 
@@ -67,7 +64,7 @@ LinkedIn and social networks are useful when both people want to join or continu
 
 ### Included
 
-Card-first public presentation, embedded assistant, four visual question cards, free-form text fallback, relevant action buttons, structured destinations, contact saving, public URL and QR sharing.
+Normal-sized card presentation, direct Call/Email/Share actions, icon-based social links, Contact and Work history panels, a compact Ask assistant, structured destinations, contact saving, public URL and QR sharing.
 
 ### Excluded
 

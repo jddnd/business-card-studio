@@ -31,7 +31,7 @@ function saveVCard(card) {
 
 function App() {
   const [card, setCard] = useState(DEFAULT_CARD); const [draft, setDraft] = useState(DEFAULT_CARD);
-  const [mode, setMode] = useState('card'); const [status, setStatus] = useState(''); const [showQr, setShowQr] = useState(false);
+  const [mode, setMode] = useState('card'); const [status, setStatus] = useState('');
   const shareUrl = useMemo(() => `${window.location.origin}/p/jean`, []);
   const updateDraft = (field, value) => setDraft((current) => ({ ...current, [field]: value }));
   const flash = (message) => { setStatus(message); window.setTimeout(() => setStatus(''), 2400); };
@@ -58,7 +58,7 @@ function App() {
   </main>;
 
   return <main className="app-shell"><header className="topbar public-topbar"><div className="brand-mark"><span className="brand-icon">B</span><strong>BizCard</strong></div><div className="top-actions"><button className="ghost-button" onClick={shareCard}>Share</button><button className="primary-small" onClick={() => { setDraft(card); setMode('edit'); }}>Edit</button></div></header>
-    <section className="hero-card-section"><BizCard card={card} onStatus={flash} /><div className="card-actions"><button className="primary-action" onClick={() => saveVCard(card)}>Save contact</button><button className="secondary-action" onClick={() => setShowQr((value) => !value)}>{showQr ? 'Hide QR' : 'Share QR'}</button></div>{showQr && <div className="qr-placeholder"><div className="qr-pattern" aria-hidden="true">▦</div><div><strong>Scan to open this BizCard</strong><span>{shareUrl}</span></div></div>}</section>{status && <div className="toast" role="status">{status}</div>}</main>;
+    <section className="hero-card-section"><BizCard card={card} onStatus={flash} /></section>{status && <div className="toast" role="status">{status}</div>}</main>;
 }
 
 function BizCard({ card, compact = false, onStatus = () => {} }) {
